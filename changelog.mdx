@@ -1,0 +1,115 @@
+---
+title: Changelog
+description: Review the version history and recent updates to the documentation space.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+  You receive automatic notifications for major releases. Check the [dashboard](https://dashboard.example.com) for full details on each version.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom Mermaid diagrams in MDX pages, enabling flowcharts and sequence diagrams directly in your docs.
+- Introduced `<Video>` and `<Iframe>` components for embedding media and external content seamlessly.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and syntax highlighting for code results.
+- Optimized page load times by `{20%}` through better image handling and lazy loading.
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks using four backticks.
+- Resolved issues with special character escaping in prose (`{`, `}`, `<`, `>`).
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New `<Columns>` and `<Card>` components for creating feature grids and navigation sections.
+- Added `<ParamField>` and `<ResponseField>` for structured API documentation.
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement, ensuring no H1 usage in body content.
+- Patched attribute parsing for JSX components, requiring double quotes for strings.
+
+<CodeGroup tabs="Before,After">
+  ```javascript
+  // Before (broken)
+  <Card title='Old' />
+  ```
+  ```javascript
+  // After (fixed)
+  <Card title="New" icon="zap" />
+  ```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial release of the MDX documentation generator with core components like `<Steps>`, `<Tabs>`, and `<Callout>`.
+- Full support for YAML frontmatter validation and component syntax checking.
+
+## Breaking Changes
+
+- Removed legacy single-quote attributes; now requires double quotes only.
+- Enforced blank lines around markdown inside all JSX components.
+
+</Update>
+
+## Upcoming Changes
+
+<Columns cols={2}>
+  <Card title="Version 1.3.0" icon="rocket" href="#v1-3-0">
+    Focus on AI-assisted content generation and real-time collaboration.
+  </Card>
+  <Card title="Version 1.4.0" icon="zap" href="#v1-4-0">
+    Advanced analytics for doc usage and performance monitoring.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap" default-open="false">
+
+## Q4 2024 Priorities
+
+- Integrate `<Update>` components into a dynamic changelog feed.
+- Add multi-language support for all code examples.
+
+You can contribute feedback via the [GitHub repo](https://github.com/example/docs).
+
+</Expandable>
+
+## Stay Updated
+
+Follow these steps to ensure you never miss a release:
+
+<Steps>
+  <Step title="Subscribe" icon="bell">
+    Enable notifications in your [dashboard](https://dashboard.example.com/notifications).
+  </Step>
+  <Step title="Check Releases" icon="package">
+    Visit the changelog page regularly or set up webhooks to `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Test Updates" icon="play">
+    
+    ```bash
+    npm update dmitriy-kudryavtsev-docs
+    ```
+    
+    Restart your documentation server.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For migration guides between versions, expand the relevant `<Update>` above or check the [quickstart](/quickstart).
+</Callout>

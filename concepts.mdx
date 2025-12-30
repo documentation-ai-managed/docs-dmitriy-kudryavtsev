@@ -1,0 +1,139 @@
+---
+title: Key Concepts
+description: Understand the foundational architecture and structure of the documentation platform.
+---
+
+## Overview
+
+You organize your project documentation using a structured platform that supports spaces, hierarchical documents, versioning, and customization. This page covers the core concepts to help you build and maintain effective documentation.
+
+<Callout kind="info">
+  Master these concepts to create scalable documentation spaces for your projects.
+</Callout>
+
+## Core Concepts
+
+Use these foundational elements to structure your documentation.
+
+<Columns cols={2}>
+  <Card title="Spaces and Projects" icon="database" href="#spaces-and-projects">
+    Group related projects into dedicated spaces for better organization.
+  </Card>
+  <Card title="Document Hierarchy" icon="file-tree" href="#document-hierarchy">
+    Build nested document structures with pages, sections, and subpages.
+  </Card>
+  <Card title="Versioning Basics" icon="git-branch" href="#versioning">
+    Track changes across document versions with semantic versioning.
+  </Card>
+  <Card title="Customization Elements" icon="palette" href="#customization">
+    Tailor your docs with themes, components, and frontmatter.
+  </Card>
+</Columns>
+
+## Spaces and Projects
+
+Spaces act as top-level containers for your projects. Create a space for each major initiative, such as `Dmitriy Kudryavtsev Portfolio` or `API Documentation Hub`. Within a space, you manage multiple projects.
+
+Each project contains documents, assets, and settings. Link projects across spaces for cross-referencing.
+
+<Tabs>
+  <Tab title="Create Space" icon="plus">
+    Use the dashboard to set up a new space.
+
+    <Steps>
+      <Step title="Navigate" icon="navigation">
+        Go to `https://dashboard.example.com/spaces`.
+      </Step>
+      <Step title="Configure" icon="settings">
+        Enter name and description.
+      </Step>
+      <Step title="Save" icon="save">
+        Assign brand color like `#3B82F6`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Add Project" icon="folder-plus">
+    Add projects inside spaces.
+
+````jsx
+// Example project config (YAML frontmatter)
+```
+name: My Project
+space: dmitriy-kudryavtsev-docs
+description: Core documentation for the project
+color: "#3B82F6"
+```
+````
+  </Tab>
+</Tabs>
+
+## Document Hierarchy
+
+Documents form a tree-like structure. Pages nest under sections, enabling intuitive navigation.
+
+```mermaid
+graph TD
+    A[Space Root] --> B[Project]
+    B --> C[Introduction]
+    B --> D[Concepts]
+    D --> E[Spaces]
+    D --> F[Hierarchy]
+    C --> G[Quickstart]
+```
+
+You reference child pages using relative paths like `/concepts/hierarchy`.
+
+<Expandable title="Advanced Nesting" default-open="false">
+  Support up to 5 levels deep. Use frontmatter for metadata:
+
+````yaml
+title: Subpage
+parent: /concepts/hierarchy
+order: 2
+```
+````
+</Expandable>
+
+## Versioning Basics
+
+Track document evolution with semantic versioning (`MAJOR.MINOR.PATCH`). Publish versions like `v1.0.0` for stable releases.
+
+| Version | Type     | Changes                          | Status   |
+|---------|----------|----------------------------------|----------|
+| v1.2.0  | Feature  | Added customization elements     | Current  |
+| v1.1.0  | Bugfix   | Fixed hierarchy rendering        | Stable   |
+| v1.0.0  | Release  | Initial spaces and projects      | Archived |
+
+<CodeGroup tabs="CLI,API">
+````bash
+# CLI command to bump version
+docs version bump minor
+````
+
+```javascript
+// API call to create version
+const response = await fetch('https://api.example.com/v1/docs/versions', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ version: 'v1.2.0', changelog: 'New features' })
+});
+```
+</CodeGroup>
+
+## Customization Elements
+
+Tailor your docs with frontmatter, components, and themes. Set `brandColor: "#3B82F6"` in space settings.
+
+<ParamField path="color" param-type="string" required="true">
+  Hex color for branding, e.g., `#3B82F6`.
+</ParamField>
+
+<ParamField body="components" param-type="array" required="false">
+  Enable custom MDX components like `<Callout>`.
+</ParamField>
+
+<Callout kind="tip">
+  Test customizations in preview mode before publishing.
+</Callout>
+
+Start with these concepts, then explore [Quickstart](/quickstart) for hands-on setup.

@@ -1,0 +1,103 @@
+---
+title: Welcome to Dmitriy Kudryavtsev's Documentation
+description: An overview of the default documentation space designed for organizing and managing project documentation, including key features and navigation.
+---
+
+## Overview
+
+Welcome to Dmitriy Kudryavtsev's documentation space. You get a centralized hub to organize, manage, and share all your project documentation. This space supports rich MDX content, interactive components, and seamless collaboration, making it easy to create professional docs without complexity.
+
+## Key Features
+
+Discover the core capabilities that make this documentation space powerful and user-friendly.
+
+<Columns cols={3}>
+  <Card title="Rich MDX Components" icon="book-open" href="#components">
+    Use interactive elements like tabs, steps, and callouts to enhance your docs.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versioning">
+    Track changes with built-in versioning and changelog support.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#navigation">
+    Quickly find content with full-text search and intuitive sidebar navigation.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="#themes">
+    Apply your brand colors and styles effortlessly.
+  </Card>
+</Columns>
+
+## Why Use This Space
+
+This documentation space streamlines your workflow. You avoid scattered notes or outdated wikis by keeping everything in one organized location. It scales from personal projects to team collaboration, with features like live previews and export options.
+
+<Callout kind="tip">
+  Start small: Create your first page today and scale as your projects grow.
+</Callout>
+
+## Quick Start Guide
+
+Get up and running in minutes with these essential steps.
+
+<Steps>
+  <Step title="Create Your First Page" icon="plus">
+    Navigate to the dashboard and click "New Page". Choose the `introduction.mdx` template.
+
+    ```bash
+    mkdir docs
+    cd docs
+    touch introduction.mdx
+    ```
+  </Step>
+  <Step title="Add MDX Content" icon="edit-3">
+    Edit your page using standard Markdown and MDX components.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ````javascript
+    // Example API call
+    const response = await fetch('https://api.example.com/projects', {
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+    });
+    ````
+    ````python
+    import requests
+    response = requests.get('https://api.example.com/projects', 
+                           headers={'Authorization': f'Bearer {YOUR_API_KEY}'})
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Use the live preview pane. Once ready, hit "Publish" to make it live.
+  </Step>
+</Steps>
+
+## Navigation and Next Steps
+
+Efficient navigation keeps you productive. Use the sidebar for sections and search for specific topics.
+
+<Tabs>
+  <Tab title="Desktop" icon="monitor">
+    Hover over sections for quick jumps. Use `Ctrl+K` for global search.
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    Tap the menu icon to expand the sidebar. Swipe for search access.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Navigation" default-open="false">
+  Customize your sidebar order via settings. Pin frequently used pages for faster access.
+</Expandable>
+
+Ready to dive deeper? Check these resources:
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Build your first full doc site.
+  </Card>
+  <Card title="Component Reference" icon="code" href="/components">
+    Master all available MDX components.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  You've completed the introduction! Head to Quickstart next.
+</Callout>

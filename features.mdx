@@ -1,0 +1,142 @@
+---
+title: Core Features
+description: Discover the essential tools for organizing, managing, and collaborating on project documentation.
+---
+
+## Overview
+
+Dmitriy Kudryavtsev provides a comprehensive suite of tools to streamline your documentation workflow. You organize documents into intuitive structures, manage projects efficiently, collaborate seamlessly with teams, and locate information quickly through powerful search capabilities. These features empower you to maintain high-quality, accessible project docs.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with folders, tags, and versioning.
+  </Card>
+  <Card title="Project Management" icon="calendar" href="#project-management">
+    Track progress, assign tasks, and set milestones.
+  </Card>
+  <Card title="Collaboration Features" icon="users" href="#collaboration">
+    Share, review, and co-edit in real-time.
+  </Card>
+  <Card title="Search and Filtering" icon="search" href="#search">
+    Find content instantly with advanced queries.
+  </Card>
+</Columns>
+
+## Document Organization
+
+Organize your documentation hierarchically to keep everything accessible. Create folders for topics, apply tags for cross-referencing, and enable versioning to track changes over time.
+
+<Steps>
+  <Step title="Create Folders" icon="folder-plus">
+    Navigate to your workspace and select **New Folder**. Name it descriptively, such as `api-reference`.
+
+    ```
+
+    bash
+    mkdir docs/api-reference
+    cd docs/api-reference
+    ```
+
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Open a document, click **Tags**, and add labels like `v1.0` or `internal`.
+
+    ```
+
+    yaml
+    tags:
+      - version: v1.0
+      - status: draft
+      - team: engineering
+    ```
+
+  </Step>
+  <Step title="Enable Versioning" icon="git-branch">
+    Toggle versioning in project settings to snapshot changes automatically.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like `kebab-case` for folders to improve navigation.
+</Callout>
+
+## Project Management
+
+Manage your documentation projects with built-in tools for task tracking and milestones. Assign responsibilities, set deadlines, and monitor progress directly within your docs space.
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| Task Assignment | @mention team members | Ensures accountability |
+| Milestones | Set dates and dependencies | Keeps projects on track |
+| Progress Tracking | Visual kanban boards | Real-time status updates |
+| Notifications | Email and in-app alerts | Never miss a deadline |
+
+Link tasks to specific documents for context-aware management.
+
+## Collaboration Features
+
+Collaborate effortlessly with real-time editing, comments, and version history. Invite team members, set permissions, and resolve changes efficiently.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously. Changes appear instantly, with cursor indicators showing who edits what.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Real-time+Editing"
+      alt="Screenshot of collaborative editing interface"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Comments and Reviews" icon="message-circle">
+    Add inline comments and @mentions. Use approval workflows for reviews.
+
+    ```
+
+    markdown
+    ## API Endpoint
+
+    Great addition! @team-lead approve?
+
+    > **Status**: Pending review
+    ```
+
+  </Tab>
+  <Tab title="Permissions" icon="shield">
+    Role-based access: Viewer, Editor, Admin. Set granular controls per folder.
+  </Tab>
+</Tabs>
+
+## Search and Filtering
+
+Locate any document or section quickly with full-text search, filters, and advanced queries. Filter by tags, dates, authors, or content type.
+
+<CodeGroup tabs="Basic,Advanced">
+  ```javascript
+  // Basic search
+  search("authentication flow");
+  ```
+  ```javascript
+  // Advanced with filters
+  search({
+    query: "API error handling",
+    tags: ["v1.0", "bugfix"],
+    dateFrom: "2024-01-01",
+    author: "dmitriy"
+  });
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Query Syntax" default-open="false">
+  Combine operators for precise results:
+
+  - `title:setup AND tags:v2.0`
+  - `author:john >2024-01-01`
+  - `"exact phrase" NOT deprecated`
+
+  This syntax supports boolean logic, ranges, and wildcards.
+</Expandable>
+
+<Callout kind="info">
+  Indexing runs in the background, ensuring `<1s` search times even for large repos.
+</Callout>
